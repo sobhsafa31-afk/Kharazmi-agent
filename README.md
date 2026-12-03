@@ -42,11 +42,11 @@ python -m pip install -r requirements.txt
 1. Open the [v0.2 release page](https://github.com/sobhsafa31-afk/Kharazmi-agent/releases/tag/v0.2).
 2. Download the files provided under **Assets**. Keep the files together in one folder, including the system prompt and database file when they are included in the release.
 3. Install Python and the required packages as described above.
-4. Open the configuration section in the relevant Python entry-point file and provide your own AI-provider account ID and API token if the version requires them.
+4. Configure your own AI-provider account ID and API token in the relevant Python entry-point file, if the release requires them. Never use credentials copied from another person.
 5. From PowerShell, change to the folder containing the project files and run the entry-point file included in that release. For example:
 
    ```powershell
-   python main.py
+   python ui.py
    ```
 
    If the downloaded version uses a different entry-point filename, run that file instead.
@@ -65,20 +65,17 @@ Never publish a real API token, account secret, password, or other credential in
 ## Local data and safety
 
 - Conversation history and memory may be stored in a local SQLite database such as `memory.db`.
-- Some tools can create, overwrite, read, or delete files. Review the requested path and action before allowing the agent to proceed.
-- Test file operations on non-important sample files first.
+- **The current source executes supported file actions directly; it does not yet show a confirmation dialog before actions such as deleting or overwriting files.** Use it only with test folders and non-important sample files until explicit user confirmation and path restrictions are implemented.
+- Some tools can create, overwrite, read, or delete files. Review the requested path and action before running the application.
 - Do not run the application with administrator privileges unless that is necessary.
 - AI-generated actions can be inaccurate. Verify important operations yourself.
 
 ## Project files
 
-Files in the repository may include:
-
-- `ui.py` or `main.py` — application interface and entry point, depending on the version.
+- `ui.py` — desktop interface and application entry point in the current source.
 - `Function.py` — local tool functions.
 - `data_base.py` — SQLite conversation storage.
 - `system_prompet.txt` — system instructions supplied to the model.
-- `memory.db` — local database file, when included.
 - `requirements.txt` — Python dependencies.
 
 ## Troubleshooting
